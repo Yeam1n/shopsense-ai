@@ -1,0 +1,62 @@
+{
+  "name": "ShopSense AI - Shop Support Human Handoff",
+  "nodes": [
+    {
+      "parameters": {"httpMethod":"POST","path":"shopsense/support-handoff","responseMode":"responseNode","options":{}},
+      "id":"3d5f0a2e-1eaf-4c7a-a5ef-9e15d0a3a101",
+      "name":"ShopSense Support Webhook",
+      "type":"n8n-nodes-base.webhook",
+      "typeVersion":2.1,
+      "position":[220,300],
+      "webhookId":"shopsense-support-handoff"
+    },
+    {
+      "parameters":{"jsCode":"const body = $json.body ?? $json;\nreturn [{ json: { ok: true, event: 'shop_support_handoff', conversationId: body.conversationId ?? null, shopId: body.shopId ?? null, shopName: body.shopName ?? 'ShopSense Platform', shopEmail: body.shopEmail ?? null, customerId: body.customerId ?? null, customerMessage: body.customerMessage ?? '', reason: body.reason ?? 'Human support required', receivedAt: new Date().toISOString(), notificationReady: Boolean(body.shopEmail) } }];"},
+      "id":"3d5f0a2e-1eaf-4c7a-a5ef-9e15d0a3a102",
+      "name":"Prepare Handoff Event",
+      "type":"n8n-nodes-base.code",
+      "typeVersion":2,
+      "position":[450,300]
+    },
+    {
+      "parameters":{"conditions":{"options":{"caseSensitive":true,"leftValue":"","typeValidation":"strict","version":2},"conditions":[{"id":"notify-shop-email","leftValue":"={{ $json.notificationReady }}","rightValue":true,"operator":{"type":"boolean","operation":"true","singleValue":true}}],"combinator":"and"},"options":{}},
+      "id":"3d5f0a2e-1eaf-4c7a-a5ef-9e15d0a3a104",
+      "name":"Shop Email Available?",
+      "type":"n8n-nodes-base.if",
+      "typeVersion":2.2,
+      "position":[680,300]
+    },
+    {
+      "parameters":{
+        "fromEmail":"={{ $env.SHOPSENSE_FROM_EMAIL || 'no-reply@shopsense.local' }}",
+        "toEmail":"={{ $('Prepare Handoff Event').item.json.shopEmail }}",
+        "subject":"=ShopSense AI: customer needs help (conversation {{ $('Prepare Handoff Event').item.json.conversationId }})",
+        "text":"=A customer needs help from {{ $('Prepare Handoff Event').item.json.shopName }}.\n\nConversation ID: {{ $('Prepare Handoff Event').item.json.conversationId }}\nCustomer message: {{ $('Prepare Handoff Event').item.json.customerMessage }}\nReason: {{ $('Prepare Handoff Event').item.json.reason }}\n\nPlease open your ShopSense Seller Studio > Support inbox to reply.",
+        "options":{}
+      },
+      "id":"3d5f0a2e-1eaf-4c7a-a5ef-9e15d0a3a105",
+      "name":"Email Shop Owner",
+      "type":"n8n-nodes-base.emailSend",
+      "typeVersion":2.1,
+      "position":[920,200],
+      "onError":"continueRegularOutput"
+    },
+    {
+      "parameters":{"respondWith":"json","responseBody":"={{ { ok: true, status: 'handoff_received', conversationId: $('Prepare Handoff Event').item.json.conversationId } }}","options":{"responseCode":200}},
+      "id":"3d5f0a2e-1eaf-4c7a-a5ef-9e15d0a3a103",
+      "name":"Acknowledge Handoff",
+      "type":"n8n-nodes-base.respondToWebhook",
+      "typeVersion":1.1,
+      "position":[1180,300]
+    }
+  ],
+  "connections":{
+    "ShopSense Support Webhook":{"main":[[{"node":"Prepare Handoff Event","type":"main","index":0}]]},
+    "Prepare Handoff Event":{"main":[[{"node":"Shop Email Available?","type":"main","index":0}]]},
+    "Shop Email Available?":{"main":[[{"node":"Email Shop Owner","type":"main","index":0}],[{"node":"Acknowledge Handoff","type":"main","index":0}]]},
+    "Email Shop Owner":{"main":[[{"node":"Acknowledge Handoff","type":"main","index":0}]]}
+  },
+  "active":false,
+  "settings":{"executionOrder":"v1"},
+  "versionId":"1"
+}

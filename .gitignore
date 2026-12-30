@@ -1,0 +1,81 @@
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+.env
+*.log
+dist/
+.DS_Store
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+.envrc
+
+# Private keys and authentication
+credentials.json
+client_secret*.json
+service-account*.json
+secrets.json
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Node.js dependencies
+node_modules/
+npm-debug.log*
+yarn-error.log*
+
+# Python environments and cache
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Downloaded AI model weights
+.visual-model/
+.cache/
+*.safetensors
+
+# Build outputs
+dist/
+build/
+coverage/
+
+# Logs
+*.log
+
+# Database backups and private data
+database-backup/
+database-dump.sql
+*.dump
+*.sqlite
+*.sqlite3
+
+# User uploaded files
+apps/api/uploads/
+
+# Local project backups
+compare-backup-*/
+visual-search-backup-*/
+compare-replacement-files-*/
+*.bak
+*.zip
+*.rar
+*.7z
+
+# Local update installer
+update-ai-compare.py
+
+# Editor and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
