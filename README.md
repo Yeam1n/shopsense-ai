@@ -1,68 +1,391 @@
 # ShopSense AI — Luminae Marketplace
 
-**SDP-400 / CSE 400 Software Development IV — Fall 2026**
+An AI-assisted multi-vendor e-commerce platform developed as an academic group project at Bangladesh University of Business and Technology (BUBT).
 
-ShopSense AI is a multi-vendor e-commerce platform with customer, seller and administrator roles. It combines the Luminae storefront direction from the user-supplied Figma kit with an Express/MySQL marketplace backend, a Python FastAPI AI service and an n8n support handoff workflow.
+![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-20+-339933?logo=nodedotjs&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?logo=mysql&logoColor=white)
+![Groq](https://img.shields.io/badge/Groq-AI-F55036)
+![n8n](https://img.shields.io/badge/n8n-Automation-EA4B71?logo=n8n&logoColor=white)
 
-This is a new integrated implementation informed by the user-provided Aurea Marketplace GitHub archive. The original Aurea React frontend has been replaced with the Figma-inspired Luminae React UI. The backend and database layer have been extended/reworked to cover the SDP-400 proposal requirements.
+## Overview
 
-## 1. Technology stack
+ShopSense AI brings intelligent product discovery and
+traditional e-commerce features together in a single
+marketplace.
 
-- **Frontend:** React 18, Vite, JavaScript, CSS, React Router, Lucide icons
-- **Backend:** Node.js 20+, Express, JWT, bcryptjs, REST API
-- **Database:** XAMPP MySQL / MariaDB, `mysql2`
-- **AI service:** Python 3.11+, FastAPI, scikit-learn TF-IDF, hybrid recommendation and NLP helpers
-- **Automation:** n8n webhook for shop-specific human support handoff
-- **Email:** SMTP via Nodemailer (optional configuration)
+Customers can discover products using natural language,
+voice commands, or uploaded images. Instead of manually
+browsing hundreds of products or reading every customer
+review, users can search according to their requirements,
+compare products, and ask questions about existing reviews.
 
-## 2. Requirements before running
+The platform also provides separate dashboards for customers,
+sellers, and administrators to support day-to-day marketplace
+operations.
 
-1. Install **XAMPP** and start **MySQL** from XAMPP Control Panel. Apache is optional; start it if you want to open phpMyAdmin from the XAMPP panel.
-2. Install Node.js 20 or newer (npm included).
-3. Install Python 3.11 or newer and ensure `python` is available in Command Prompt.
-4. Keep internet access available on first run so npm and pip can download dependencies.
+## Academic Information
 
-> The application does not start the XAMPP MySQL server itself. Start MySQL in XAMPP first. The application then creates its database and tables automatically.
-
-## 3. One-click local start on Windows
-
-1. Extract this ZIP to a normal folder, for example `C:\Projects\ShopSense-AI`.
-2. Open XAMPP Control Panel and click **Start** beside **MySQL**.
-3. Double-click `start.bat` in the project root.
-4. On first run the script creates the Python virtual environment and installs the Python/Node dependencies. It then opens three terminal windows for the API, AI service and React frontend.
-5. Open **http://localhost:5173**.
-
-The first API startup connects to XAMPP MySQL, creates the `shopsense_ai` database if it does not exist, creates missing tables and seeds demo data if the demo records are not already present. You do not need to import the SQL file manually.
-
-### Local service URLs
-
-| Service | URL |
+| Information | Details |
 |---|---|
-| React storefront | http://localhost:5173 |
-| Express API health | http://localhost:3000/api/health |
-| FastAPI AI health | http://localhost:8001/health |
-| FastAPI docs | http://localhost:8001/docs |
-| phpMyAdmin (if Apache is started) | http://localhost/phpmyadmin |
+| Project | ShopSense AI — Luminae Marketplace |
+| Project Type | Academic Group Project |
+| University | Bangladesh University of Business and Technology (BUBT) |
+| Department | Computer Science and Engineering (CSE) |
+| Course | SDP-400 / CSE 400 — Software Development IV |
+| Semester | Fall 2026 |
 
-**Database name:** `shopsense_ai`
+### Project Team
 
-## 4. Demo accounts
-
-The first API startup seeds these local demonstration accounts. They are for academic demonstration only; change the passwords before any real deployment.
-
-| Role | Email | Password |
+| Name | Student ID | Department |
 |---|---|---|
-| Admin | `admin@shopsense.local` | `Admin@12345` |
-| Seller | `seller@shopsense.local` | `Seller@12345` |
-| Customer | `customer@shopsense.local` | `Customer@12345` |
+| Yamin Sheikh | 20234103410 | CSE |
 
-The demo seller has an active Luminae shop and sample products. New seller accounts can submit a shop for admin approval.
+This project was developed as part of a collaborative
+Software Development IV academic project.
 
-## 5. Manual start (if you prefer separate terminals)
+## Key Features
 
-### Configure the API
+### AI-Powered Shopping
 
-Copy `apps/api/.env.example` to `apps/api/.env`. Defaults are set for a standard XAMPP installation:
+- Natural language product search in Bangla and English
+- Voice-based product search
+- Image-based product discovery
+- Budget-aware product filtering
+- AI-assisted product comparison
+- Customer review analysis and question answering
+- Personalised product recommendations
+- AI-assisted customer support
+
+### Customer Features
+
+- Account registration and authentication
+- Google sign-in
+- Email verification and password recovery
+- Product browsing and filtering
+- Shopping cart and wishlist
+- Product comparison
+- Order placement and tracking
+- Product ratings and reviews
+- Squad Deal participation
+- Flash sale browsing
+
+### Seller Features
+
+- Shop registration and management
+- Product listing and inventory management
+- Order management
+- Flash sale participation
+- Shop-specific customer support
+- Seller dashboard
+
+### Administrator Features
+
+- User and seller management
+- Shop approval and verification
+- Product and category management
+- Marketplace monitoring
+- Flash sale campaign management
+
+## AI Features
+
+### 1. Natural Language and Voice Search
+
+Customers can search using everyday language rather than
+depending entirely on traditional keyword search.
+
+Example queries:
+
+- Find running shoes under 3000 BDT
+- Suggest a laptop for programming within 80000 BDT
+- Show me a black hoodie under 2500 taka
+- ৩০ হাজার টাকার মধ্যে ভালো ক্যামেরার ফোন দেখাও
+
+Voice input is converted into text and follows the same
+product-search pipeline.
+
+The AI service uses natural language processing, intent
+extraction, budget filtering, and product relevance ranking
+to retrieve suitable products from the marketplace catalog.
+
+### 2. Visual Product Search
+
+Users can upload a product image and search for visually
+related items available in the marketplace.
+
+The visual search implementation combines image analysis
+with local image retrieval and catalog matching.
+
+The service includes functionality for:
+
+- Image preprocessing
+- Product image comparison
+- Visual feature extraction
+- Similar product retrieval
+- Optional text or budget requirements
+
+Visual search performance depends on image quality,
+available catalog images, model configuration, and
+similarity thresholds.
+
+### 3. AI-Assisted Product Comparison
+
+Customers can compare selected products based on their
+requirements instead of relying only on price.
+
+Example comparison requests:
+
+- Which laptop is better for gaming?
+- Which phone is better for photography?
+- Which shoe is better for running?
+- Which product provides better value for money?
+
+The comparison service considers available product
+information, user preferences, purpose, price, quality
+signals, ratings, and stock availability.
+
+Recommendations depend on the accuracy and completeness
+of the product information stored in the marketplace.
+
+### 4. Customer Review Question Answering
+
+Customers can ask questions about a product without
+manually reading every existing review.
+
+Example questions:
+
+- How good is the product quality?
+- Is the battery life satisfactory?
+- Is the product comfortable for daily use?
+- What problems have customers reported?
+
+The AI service analyses available customer reviews and
+generates relevant summaries and answers based on
+existing review information.
+
+### 5. Personalised Recommendations
+
+The recommendation system uses available product
+information, customer preferences, and user interactions
+to rank potentially relevant products.
+
+### 6. AI Customer Support
+
+The support assistant uses available shop information
+and policies to answer customer questions.
+
+Questions that cannot be answered confidently can be
+handed off to human support through the seller dashboard
+and the optional n8n automation workflow.
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React, Vite, JavaScript, CSS, React Router |
+| UI Components | Lucide Icons |
+| Backend | Node.js, Express.js |
+| Database | MySQL / MariaDB |
+| AI Service | Python, FastAPI |
+| AI Integration | Groq API |
+| Machine Learning | TF-IDF, scikit-learn, similarity-based ranking |
+| Visual Search | Pillow, PyTorch, Transformers |
+| Authentication | JWT, bcryptjs, Google OAuth |
+| Email | Nodemailer, SMTP |
+| Automation | n8n |
+| Version Control | Git, GitHub |
+| Development Environment | VS Code, XAMPP |
+
+## AI Models and Methods
+
+The project combines external model integration with
+local machine-learning and rule-based methods.
+
+| Component | Purpose |
+|---|---|
+| Groq LLM integration | Natural language understanding and AI-assisted responses |
+| Vision model integration | Product image understanding |
+| Local visual retrieval | Image feature extraction and similarity matching |
+| TF-IDF | Text-based product relevance scoring |
+| Regular expressions | Budget and structured information extraction |
+| Weighted ranking | Product comparison and recommendation |
+| Review analysis | Sentiment, product aspects, and review-based answers |
+
+Model availability and configured model identifiers may
+change. The AI service configuration should be checked
+before running external model-dependent features.
+
+The project integrates existing AI models and machine
+learning techniques rather than training a large language
+model from scratch.
+
+## System Architecture
+
+```mermaid
+flowchart TD
+    U[Customer / Seller / Administrator]
+    F[React Frontend]
+    A[Node.js / Express API]
+    D[(MySQL Database)]
+    P[Python FastAPI AI Service]
+    G[Groq API / Vision Models]
+    M[Local ML and Visual Retrieval]
+    N[n8n Automation]
+    E[SMTP Email Service]
+
+    U --> F
+    F --> A
+    A <--> D
+    A <--> P
+    P <--> G
+    P <--> M
+    A --> N
+    A --> E
+```
+
+The React frontend handles user interactions.
+The Express backend manages authentication, marketplace
+operations, database access, and communication with the
+Python AI service.
+
+The FastAPI service is responsible for AI-related search,
+comparison, recommendation, review analysis, and support
+functionality.
+
+## Database
+
+The project uses MySQL as its main database.
+
+Database name:
+
+```text
+shopsense_ai
+```
+
+The database stores marketplace information such as:
+
+- Customer, seller, and administrator accounts
+- Shop information
+- Products and categories
+- Product inventory and options
+- Shopping carts and wishlists
+- Orders and delivery information
+- Product ratings and customer reviews
+- Customer preferences and interactions
+- Squad Deals and member information
+- Flash sale campaigns
+- Support conversations
+- Newsletter subscriptions
+
+Database schema and bootstrap logic are maintained in:
+
+```text
+apps/api/database/schema.sql
+apps/api/src/db.js
+```
+
+The application is designed to initialise missing database
+tables during startup and retain existing records between
+application restarts.
+
+## Project Structure
+
+```text
+shopsense-ai/
+|
+|-- ai-service/
+|   |-- app/
+|   |   |-- __init__.py
+|   |   |-- engine.py
+|   |   |-- main.py
+|   |   |-- purpose_compare.py
+|   |   |-- visual_index.py
+|   |-- tests/
+|   |-- requirements.txt
+|   |-- setup_visual_model.py
+|   |-- README.md
+|
+|-- apps/
+|   |-- api/
+|   |   |-- database/
+|   |   |-- scripts/
+|   |   |-- src/
+|   |       |-- middleware/
+|   |       |-- routes/
+|   |       |-- services/
+|   |       |-- db.js
+|   |
+|   |-- web/
+|       |-- public/
+|       |-- src/
+|           |-- components/
+|           |-- pages/
+|
+|-- automation/
+|-- docs/
+|-- scripts/
+|-- .gitignore
+|-- README.md
+|-- SOURCE-ATTRIBUTION.md
+|-- setup-visual-search.bat
+|-- start.bat
+```
+
+## AI Service Components
+
+| File | Responsibility |
+|---|---|
+| `ai-service/app/main.py` | FastAPI endpoints and request handling |
+| `ai-service/app/engine.py` | Core search, NLP, ranking, review and support logic |
+| `ai-service/app/visual_index.py` | Visual search and image retrieval |
+| `ai-service/app/purpose_compare.py` | Purpose-aware product comparison |
+| `ai-service/setup_visual_model.py` | Local visual model setup |
+| `ai-service/requirements.txt` | Python dependencies |
+| `apps/api/src/services/aiClient.js` | Communication between Express and FastAPI |
+| `apps/api/src/routes/ai.js` | Marketplace AI API routes |
+
+## Getting Started
+
+### Prerequisites
+
+Before running the project, install:
+
+- Git
+- Node.js 20 or later
+- Python 3.11 or later
+- XAMPP with MySQL or MariaDB
+- VS Code or another code editor
+
+Internet access is required for the initial installation
+of dependencies and visual model files.
+
+### Clone the Repository
+
+```bash
+git clone https://github.com/Yeam1n/shopsense-ai.git
+cd shopsense-ai
+```
+
+Repository access is required while the repository is private.
+
+### Environment Configuration
+
+Create the required local environment files using the
+provided `.env.example` templates where available.
+
+Main configuration locations:
+
+```text
+apps/api/.env
+apps/web/.env
+ai-service/.env
+```
+
+The backend requires a valid local database configuration.
+
+Example:
 
 ```env
 DB_HOST=127.0.0.1
@@ -72,9 +395,55 @@ DB_PASSWORD=
 DB_NAME=shopsense_ai
 ```
 
-If your XAMPP MySQL root account has a password, put it in `DB_PASSWORD`.
+The blank database password shown above is intended only
+for a standard local XAMPP development configuration.
 
-### Start Express API
+Configure your own secure JWT secret and external service
+credentials as required.
+
+### Run on Windows
+
+1. Open XAMPP Control Panel.
+2. Start MySQL.
+3. Start Apache if phpMyAdmin is required.
+4. Open the project directory.
+5. Run the following command:
+
+```powershell
+.\start.bat
+```
+
+The launcher is designed to start the frontend, backend,
+and AI service, installing required dependencies on the
+initial run.
+
+### Visual Search Setup
+
+To install the visual search dependencies and download
+the required local model, run:
+
+```powershell
+.\setup-visual-search.bat
+```
+
+Restart the application after completing model setup.
+
+### Local Services
+
+| Service | URL |
+|---|---|
+| Frontend | http://localhost:5173 |
+| Express API Health | http://localhost:3000/api/health |
+| FastAPI Health | http://localhost:8001/health |
+| FastAPI Documentation | http://localhost:8001/docs |
+| phpMyAdmin | http://localhost/phpmyadmin |
+
+## Manual Installation
+
+The services can also be started separately using
+individual terminal windows.
+
+### Backend
 
 ```bash
 cd apps/api
@@ -82,118 +451,180 @@ npm install
 npm run dev
 ```
 
-### Start AI service
+### AI Service
 
-```bash
+```powershell
 cd ai-service
 python -m venv .venv
-```
-
-Windows Command Prompt:
-
-```bat
-.venv\Scripts\activate
-pip install -r requirements.txt
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 python -m uvicorn app.main:app --reload --port 8001
 ```
 
-### Start React frontend
+### Frontend
 
 ```bash
 cd apps/web
 npm install
-```
-
-Copy `.env.example` to `.env` if you want to override the API URL, then run:
-
-```bash
 npm run dev
 ```
 
-## 6. Automatic MySQL persistence
+Run MySQL before starting the backend.
 
-- `apps/api/src/db.js` connects to MySQL without selecting a database and runs `CREATE DATABASE IF NOT EXISTS shopsense_ai`.
-- It executes `apps/api/database/schema.sql` using `CREATE TABLE IF NOT EXISTS` statements.
-- Demo accounts, categories, shop and sample products are inserted only when missing.
-- Customer accounts, seller shops/products, wishlist, cart (including selected product options), orders (including delivery selection), reviews, user preferences, interactions, support conversations and newsletter subscriptions are stored in MySQL.
-- Startup applies additive migrations for cart/order option fields and the email-confirmed password-reset hash. It does not drop existing data.
-- Restarting the frontend/API does not clear database records. No `DROP DATABASE`, `DROP TABLE` or reset command is used by startup.
+## Authentication and External Services
 
-## 7. Authentication and Google sign-in
+### Google Authentication
 
-The authentication screens include email/password sign-in, customer registration, email verification, password reset, and Google sign-in/sign-up. Email verification and password reset use the SMTP settings below. Without SMTP in development mode, the API returns a local verification/reset link that can be opened from the confirmation dialog.
+Google sign-in requires an application-specific
+OAuth Client ID.
 
-To enable the Google buttons:
+Configure the following environment variables:
 
-1. In Google Cloud Console, create an OAuth 2.0 Client ID with application type **Web application**.
-2. Add `http://localhost:5173` under **Authorized JavaScript origins**.
-3. Copy the same Client ID into `apps/web/.env` as `VITE_GOOGLE_CLIENT_ID` and `apps/api/.env` as `GOOGLE_CLIENT_ID`.
-4. Restart the API and Vite frontend.
+```text
+GOOGLE_CLIENT_ID
+VITE_GOOGLE_CLIENT_ID
+```
 
-The API verifies the Google ID token against Google's token verification endpoint and checks the configured Client ID and verified email before creating/signing in the customer account. Google-created accounts use the customer role by default. A Google Client ID is not included in the ZIP; use your own project credential.
+The backend validates the Google ID token before
+issuing an application session.
 
-The Forgot Password screen accepts the email and new password shown in the supplied design. The password is stored as a hash in the pending reset record and is applied only after the user opens the emailed confirmation link (or the local development link). If no password is supplied to the API, the regular token-and-new-password reset flow remains available.
+### SMTP Configuration
 
-## 8. Email and n8n configuration
+SMTP is used to support email verification and
+password recovery.
 
-### SMTP email
+Required configuration variables may include:
 
-Copy the API `.env.example` to `.env` and fill in `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_SECURE` and `MAIL_FROM`. SMTP is used for email verification, password reset and order confirmation. Without SMTP, development mode returns a local verification/reset link so the flow can still be demonstrated.
+```text
+SMTP_HOST
+SMTP_PORT
+SMTP_USER
+SMTP_PASS
+SMTP_SECURE
+MAIL_FROM
+```
 
-### n8n support handoff
+### Groq AI Integration
 
-1. Import `automation/shopsense-support-handoff.json` into n8n.
-2. Activate the workflow.
-3. Set `N8N_SUPPORT_WEBHOOK` in `apps/api/.env` to the n8n production webhook URL.
-4. Restart the API.
+Configure a valid Groq API key in the AI service
+environment file:
 
-When the AI assistant cannot answer confidently from the shop's own shipping/return information, the message and handoff are saved in MySQL and sent to n8n. The seller can see and answer the conversation from **Seller Studio → Support**. See `automation/README.md` for optional email/Slack notification setup.
+```text
+GROQ_API_KEY
+```
 
-## 9. AI features
+External model-dependent features require valid
+credentials, network access, and available models.
 
-- Natural-language product search with budget, category, colour, purpose and feature extraction.
-- TF-IDF text similarity with explicit preference/budget boosts.
-- Personalised hybrid ranking using saved preferences and user interactions.
-- Match scores with explanation reasons.
-- Product comparison with adjustable priority weights.
-- Review sentiment counts, aspect extraction and extractive summary highlights.
-- Shop-specific FAQ/policy answer and confidence-based human handoff.
+### n8n Automation
 
-The current AI service is a local explainable NLP/ML baseline. It does **not** claim to be a trained large language model. For a generative LLM, connect a model provider and implement its API key, privacy and cost controls separately.
+The optional support handoff workflow is available at:
 
-The refreshed Luminae storefront follows the supplied landing, category menu, product detail, review, shipping/payment, related-products, search-empty-state and footer references. Product options (size/colour/storage) are saved with cart and order rows. Shipping choices are backend-calculated demo estimates by destination city; they are not live courier rates. Newsletter subscriptions are stored in MySQL.
+```text
+automation/shopsense-support-handoff.json
+```
 
-## 10. Payment boundary
+Import the workflow into n8n and configure
+`N8N_SUPPORT_WEBHOOK` in the backend environment
+when automation is required.
 
-Cash on delivery and a clearly labelled **Demo card payment** option are included to demonstrate checkout and order state changes. No real card is charged. A live gateway such as Stripe, SSLCommerz or another provider requires merchant credentials, webhook verification and security review; those credentials are intentionally not embedded in the ZIP.
+## Testing
 
-## 11. Tests and verification
-
-AI unit tests:
+AI service unit tests can be executed using:
 
 ```bash
 cd ai-service
 python -m pytest -q
 ```
 
-The AI unit test suite covers budget/category intent parsing, search ranking/explanations, personalised recommendation, comparison winner, review sentiment counts and support handoff. The Node API files have been syntax-checked with `node --check`.
-
-**Not yet verified in this environment:** XAMPP/MariaDB connection, full browser checkout flow on Windows, real SMTP delivery, real n8n activation and real payment processing. These require the target PC and external credentials. See `docs/PROPOSAL-COMPLIANCE.md` for the exact requirement matrix and acceptance checklist. See `docs/FIGMA-IMPLEMENTATION.md` for the supplied-image-to-page mapping and the shipping/payment integration boundary.
-
-## 12. Project map
+FastAPI interactive API documentation is available at:
 
 ```text
-ShopSense-AI/
-  apps/
-    api/                 Express REST API and MySQL schema/bootstrap
-    web/                 New Figma-inspired React storefront
-  ai-service/            FastAPI search/recommendation/comparison/review/support service
-  automation/            Importable n8n support handoff workflow
-  docs/                  Proposal traceability, architecture and AI method notes
-  scripts/               Windows helper scripts
-  start.bat              One-click local launcher
+http://localhost:8001/docs
 ```
 
-## 13. Academic note
+The test suite includes baseline checks for search intent,
+product ranking, recommendation, comparison, review
+analysis, and support functionality.
 
-The project implements the functional requirements and local demo flow described in the submitted SDP-400 proposal. A local demo baseline is not the same as a production commerce platform: real payment, courier, SMTP, hosted LLM and production deployment integrations need their own credentials, validation and security review. Do not describe those external integrations as live unless they have been configured and tested.
+Full end-to-end verification should also be performed
+after changing models or external integrations.
+
+## Security and Configuration
+
+Private configuration files, API keys, passwords,
+downloaded model weights, virtual environments,
+and installed dependencies should not be committed
+to version control.
+
+The repository uses `.gitignore` rules to exclude
+local development files such as:
+
+```text
+.env
+node_modules/
+.venv/
+.visual-model/
+__pycache__/
+```
+
+Each developer should configure their own credentials
+when running the project locally.
+
+Development-only authentication fallbacks and seeded
+demo accounts must be reviewed or disabled before
+production deployment. Email delivery, access control,
+external integrations, and credential management also
+require further security testing.
+
+## Payment and Delivery
+
+The marketplace includes checkout, order management,
+and delivery-related functionality.
+
+Demo payment and shipping configurations are intended
+for academic demonstration. Live payment processing,
+merchant credentials, courier integrations, and
+production security controls require separate
+configuration and verification.
+
+## Project Status
+
+This repository contains the academic development
+version of ShopSense AI.
+
+The system demonstrates the integration of a
+multi-vendor marketplace with AI-assisted shopping,
+product discovery, recommendation, comparison,
+and customer support.
+
+Production deployment remains subject to further
+security review, testing, and external-service
+configuration.
+
+## Acknowledgements
+
+Developed as a group project for Software Development IV
+at the Department of Computer Science and Engineering,
+Bangladesh University of Business and Technology (BUBT).
+
+The project incorporates and extends ideas from the
+Aurea Marketplace source and the supplied Luminae
+Figma design references.
+
+The Luminae storefront, AI features, marketplace
+workflows, and associated backend changes form part
+of the integrated academic implementation.
+
+Additional information regarding source references
+and attribution is available in:
+
+[SOURCE-ATTRIBUTION.md](SOURCE-ATTRIBUTION.md)
+
+---
+
+**ShopSense AI — Luminae Marketplace**
+
+Department of Computer Science and Engineering  
+Bangladesh University of Business and Technology  
+Fall 2026
